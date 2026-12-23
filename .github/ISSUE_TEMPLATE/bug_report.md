@@ -1,73 +1,57 @@
 ---
 name: 🐛 Bug Report
-about: Reporte um comportamento inesperado ou erro no jogo
+about: Relate algo que não funciona como deveria no jogo
 title: "fix: "
 labels: bug
 assignees: ""
 ---
 
-## 🐛 Descrição do Bug
+<!-- Apague as partes que não fizerem sentido para o seu caso. Se for uma falha de segurança, não publique os detalhes aqui: a issue é pública. -->
 
-<!-- Descreva o bug de forma clara e objetiva. O que acontece de errado? -->
+## O que aconteceu?
 
-## 🔁 Passos para Reproduzir
-
-<!-- Descreva exatamente como reproduzir o bug. Seja específico. -->
+## Como a gente reproduz?
 
 1.
 2.
 3.
 
-## ✅ Comportamento Esperado
+## O que deveria acontecer?
 
-<!-- O que deveria acontecer? -->
-
-## ❌ Comportamento Atual
-
-<!-- O que acontece de fato? -->
-
-## 🎮 Contexto do Jogo
-
-<!-- Marque o que se aplica -->
+## Em que parte do jogo?
 
 **Cena:**
+
 - [ ] Menu
-- [ ] Partida (GameScene)
+- [ ] Partida
 - [ ] Game Over
 
 **Dificuldade:**
+
 - [ ] Easy
 - [ ] Normal
 - [ ] Hard
 - [ ] Insane
-- [ ] Não se aplica
 
 **Modo:**
+
 - [ ] Solo
-- [ ] 2 jogadores local
-- [ ] Não se aplica
+- [ ] 2 jogadores no mesmo computador
 
-## 📸 Screenshots / Vídeo
+## Onde você jogou?
 
-<!-- Se possível, adicione prints ou gravação da tela mostrando o bug -->
+- Sistema: <!-- Windows 11, Ubuntu 24.04 -->
+- Navegador: <!-- Chrome 120 -->
+- Node.js, se rodou na sua máquina: <!-- resultado de node -v -->
 
-## 🖥️ Ambiente
+## Mensagens de erro
 
-| Item | Versão |
-|------|--------|
-| Sistema Operacional | |
-| Navegador | |
-| Node.js (`node -v`) | |
-| npm (`npm -v`) | |
-
-## 📋 Logs de Erro
-
-<!-- Cole aqui qualquer erro do console do navegador (F12 > Console) -->
+<!-- No navegador, aperte F12 e abra a aba Console. Copie o texto completo. -->
 
 ```
-Cole os logs aqui
+
 ```
 
-## 💭 Contexto Adicional
+## Imagens, vídeo ou outros detalhes
 
-<!-- Qualquer outra informação que possa ajudar a entender o bug -->
+<!-- Antes de enviar, veja se a imagem mostra senhas ou dados pessoais. -->

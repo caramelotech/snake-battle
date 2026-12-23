@@ -1,54 +1,41 @@
 ---
-name: ✨ Feature Request
-about: Sugira uma nova funcionalidade ou melhoria para o jogo
+name: 💡 Feature Request
+about: Sugira uma funcionalidade ou melhoria para o jogo
 title: "feat: "
 labels: enhancement
 assignees: ""
 ---
 
-## ✨ Descrição da Feature
+<!-- Apague as partes que não fizerem sentido para a sua ideia. Ela não precisa estar pronta. -->
 
-<!-- Descreva de forma clara o que você gostaria de ver implementado -->
+## Que problema isso resolve?
 
-## 🎯 Problema que Resolve
+<!-- Exemplo: no Hard, não consigo diferenciar os poderes durante a partida. -->
 
-<!-- Qual problema ou limitação atual essa feature endereça?
-     Ex: "Quando jogo em Hard, não consigo distinguir facilmente os power-ups..." -->
+## Qual é a ideia?
 
-## 💡 Solução Proposta
+<!-- Conte como você imagina que funcionaria no jogo. -->
 
-<!-- Como você imagina que isso funcionaria? Descreva o comportamento esperado. -->
+## Que outras saídas você considerou?
 
-## 🔀 Alternativas Consideradas
+## Em qual fase ela entra?
 
-<!-- Você pensou em outras formas de resolver isso? Por que essa abordagem é melhor? -->
+<!-- As fases estão em docs/plano-de-desenvolvimento.md. Se não souber, marque a última opção. -->
 
-## 🗺️ Fase de Desenvolvimento
+- [ ] Fase 0: base do jogo e modo solo
+- [ ] Fase 1: 2 jogadores no mesmo computador
+- [ ] Fase 2: primeiros poderes
+- [ ] Fase 3: mais poderes e obstáculos
+- [ ] Fase 4: online, skins e placar
+- [ ] Outra ou não sei
 
-<!-- Em qual fase do roadmap essa feature se encaixa melhor? -->
+## Que parte do código muda?
 
-- [ ] Fase 0 - Fundação + Solo Player (atual)
-- [ ] Fase 1 - Multiplayer Local
-- [ ] Fase 2 - Power-ups Set 1
-- [ ] Fase 3 - Power-ups Set 2 + Obstáculos
-- [ ] Fase 4 - Online, Skins e Leaderboard
-- [ ] Outra / Não sei
+- [ ] Cenas (menu, partida, Game Over)
+- [ ] Objetos do jogo (cobra, frutas, poderes)
+- [ ] Interface durante a partida
+- [ ] Servidor
+- [ ] Tipos e constantes compartilhados
+- [ ] Não sei
 
-## 🏗️ Área de Implementação
-
-<!-- Onde no código essa feature seria implementada? -->
-
-- [ ] Client - Cenas (Menu, GameScene, GameOverScene)
-- [ ] Client - Objetos do jogo (Snake, Fruit, PowerUp...)
-- [ ] Client - UI / HUD
-- [ ] Server - Rotas / WebSocket
-- [ ] Shared - Tipos ou constantes
-- [ ] Não sei / Múltiplas áreas
-
-## 📸 Referências Visuais
-
-<!-- Mockups, screenshots de outros jogos, diagramas - qualquer coisa que ajude a ilustrar a ideia -->
-
-## 💭 Contexto Adicional
-
-<!-- Mais alguma coisa que os mantenedores devem saber? -->
+## Imagens ou referências
