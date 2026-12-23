@@ -1,85 +1,12 @@
 # Snake Battle
 
-Este é o repositório do **Snake Battle**, um jogo multijogador competitivo baseado no clássico "Snake", desenvolvido com:
+O jogo da cobrinha para jogar só ou em dupla, no mesmo teclado. Quem bater na parede, no próprio corpo ou na outra cobra perde.
 
-- **Frontend:** Phaser 3 (HTML5 2D Game Engine)
-- **Backend:** Express.js + Socket.io
-- **Linguagem:** TypeScript (Full-Stack)
-- **Estilo:** Pixel Art Retro 8-bit
+[Jogue no navegador](https://caramelotech.com.br/snake-battle/)
 
-## 🎮 Sobre o Jogo
+🚧 Em construção: dá para jogar solo e em dupla, em quatro dificuldades. Poderes, obstáculos e partidas online ainda não existem.
 
-**Snake Battle** é uma versão moderna e competitiva do clássico jogo da cobrinha. Duas cobras competem em um mapa fechado, comendo frutas para crescer enquanto evitam colisões (consigo mesmas, uma com a outra e com as paredes).
-
-### Mecânicas Principais
-
-- 🐍 **Solo ou 2 Jogadores Locais:** modo solo ou P1 (WASD) vs P2 (Setas)
-- 🍎 **Sistema de Frutas:** Coma frutas para crescer e ganhar pontos
-- ⚡ **Poderes Especiais:** 6 poderes únicos para ganhar vantagem tática (Fase 2+)
-- 🎯 **Níveis de Dificuldade:** Easy, Normal, Hard, Insane
-- 🗺️ **Obstáculos:** Blocos estáticos e móveis em Hard e Insane (Fase 3+)
-- 🎨 **Estética Retro:** Visual pixel art 8-bit com cores vibrantes
-
-## 🚀 Como Rodar Localmente
-
-### Pré-requisitos
-
-- **Node.js** 24+ ([download](https://nodejs.org))
-- **npm** 8+ ou **yarn** 3+
-- **Git**
-
-### Instalação
-
-1. **Clone o repositório:**
-
-```bash
-git clone https://github.com/felurye/joguinho-o-retorno.git
-cd joguinho-o-retorno
-```
-
-2. **Copie o arquivo de variáveis de ambiente:**
-
-```bash
-cp .env.example .env
-```
-
-3. **Instale as dependências:**
-
-```bash
-npm install
-```
-
-### Desenvolvimento
-
-Para rodar o servidor E cliente em modo desenvolvimento com **hot reload**:
-
-```bash
-npm run dev
-```
-
-Isso iniciará:
-
-- 🖥️ **Servidor:** http://localhost:3000
-- 🎮 **Cliente:** http://localhost:5173
-
-Qualquer alteração em `.ts` será refletida instantaneamente!
-
-### Build para Produção
-
-```bash
-npm run build
-npm run start
-```
-
-Isso vai:
-
-1. Compilar o TypeScript
-2. Fazer bundle do Phaser com Vite
-3. Servir o cliente via Express
-
-## 🎮 Controles
-
-### Controles (2 Jogadores)
+## Controles
 
 | Ação     | Jogador 1 | Jogador 2 |
 | -------- | --------- | --------- |
@@ -89,61 +16,60 @@ Isso vai:
 | Direita  | **D**     | **→**     |
 | Pausa    | **P**     | **P**     |
 
-### Browser Support
+No modo solo, as setas também funcionam.
 
-- Chrome 90+
-- Firefox 88+
-- Safari 14+
-- Edge 90+
+## Como rodar
 
-## 🛠️ Stack Tecnológico
-
-| Componente  | Tecnologia | Versão  |
-| ----------- | ---------- | ------- |
-| Language    | TypeScript | 5.0+    |
-| Game Engine | Phaser     | 3.55+   |
-| Backend     | Express    | 4.18+   |
-| Real-time   | Socket.io  | 4.5+    |
-| Build Tool  | Vite       | 4.3+    |
-| Runtime     | Node.js    | 24+     |
-
-## 🐛 Troubleshooting
-
-### Porta 3000 já em uso
+Você precisa do [Node.js](https://nodejs.org) 24 ou maior.
 
 ```bash
-# Windows
-netstat -ano | findstr :3000
-taskkill /PID <PID> /F
-
-# macOS/Linux
-lsof -i :3000
-kill -9 <PID>
-```
-
-### Problemas com Node modules
-
-```bash
-rm -rf node_modules package-lock.json
+git clone https://github.com/caramelotech/snake-battle.git
+cd snake-battle
+cp .env.example .env
 npm install
+npm run dev
 ```
 
-### Socket.io não conecta
+Abra http://localhost:5173 para jogar. O servidor sobe em http://localhost:3000, e a página recarrega quando você salva um arquivo.
 
-Verifique se o servidor está rodando em `http://localhost:3000` e a variável `CORS_ORIGIN` está correta no `.env`
+Para gerar a versão de produção, rode `npm run build` e depois `npm run start`.
 
-## 🎯 Status Atual
+### Se algo der errado
 
-**Fase atual:** Fase 0 - Fundação e Single Player ✅
+- **A porta 3000 está em uso:** feche o outro programa ou mude `PORT` no `.env`.
+- **O Socket.io não conecta:** veja se o servidor está rodando e se `CORS_ORIGIN`, no `.env`, tem o endereço do cliente.
 
-- [x] **Fase 0:** Fundação técnica + cobra solo jogável
-- [ ] **Fase 1:** Multiplayer local + 4 dificuldades
-- [ ] **Fase 2:** Poderes set 1 (Speed Boost, Invisibilidade, Speed Reversal) + polish visual
-- [ ] **Fase 3:** Poderes set 2 (Sabre, Caracol, Pedra) + obstáculos em Hard/Insane
-- [ ] **Fase 4 (opcional):** Online, skins e leaderboard
-- [ ] **Fase 5:** Pós-lançamento
+## Feito com
 
-## 👨‍💻 Autores
+TypeScript, Phaser 3 (motor do jogo), Express e Socket.io (servidor) e Vite (build).
+
+## Fases do projeto
+
+- [x] **Fase 0:** base técnica e modo solo
+- [ ] **Fase 1:** dois jogadores no mesmo teclado e quatro dificuldades (já dá para jogar)
+- [ ] **Fase 2:** primeiros poderes e acabamento visual
+- [ ] **Fase 3:** mais poderes e obstáculos no Hard e no Insane
+- [ ] **Fase 4 (opcional):** online, skins e placar
+- [ ] **Fase 5:** ajustes depois do lançamento
+
+## Documentação
+
+- [Design do jogo](docs/snake-battle.md): regras, poderes e dificuldades
+- [Plano de desenvolvimento](docs/plano-de-desenvolvimento.md): o que cada fase entrega
+
+## Como contribuir
+
+O [guia de contribuição](https://github.com/caramelotech/.github/blob/main/.github/CONTRIBUTING.md) da Caramelo Tech mostra o caminho do fork ao pull request. Os padrões de código do jogo estão no [AGENTS.md](AGENTS.md).
+
+Antes de abrir o PR, jogue uma partida com `npm run dev` e rode:
+
+```bash
+npm run format
+npm run lint
+npm run test
+```
+
+## Quem fez
 
 <table>
   <tbody>
@@ -174,21 +100,8 @@ Verifique se o servidor está rodando em `http://localhost:3000` e a variável `
   </tbody>
 </table>
 
-## 📚 Documentação
+## Licença
 
-- **Game Design:** [docs/snake-battle.md](docs/snake-battle.md) - Mecânicas, poderes, dificuldades
-- **Plano de Desenvolvimento:** [docs/plano-de-desenvolvimento.md](docs/plano-de-desenvolvimento.md) - Fases, entregáveis, checkpoints
+[MIT](LICENSE)
 
-## 🤝 Contribuindo
-
-Este é um projeto em desenvolvimento. Contribuições são bem-vindas!
-
-1. Faça um Fork
-2. Crie uma branch (`git checkout -b feature/AmazingFeature`)
-3. Commit suas mudanças (`git commit -m 'Add some AmazingFeature'`)
-4. Push para a branch (`git push origin feature/AmazingFeature`)
-5. Abra um Pull Request
-
-## 📄 Licença
-
-Distribuído sob a Licença MIT. Veja `LICENSE` para mais informações.
+Um projeto [Caramelo Tech](https://caramelotech.com.br).
