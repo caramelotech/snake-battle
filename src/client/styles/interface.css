@@ -1,0 +1,410 @@
+/* Snake Battle interface.
+   tokens.css and familia.css are copies from caramelotech/.github/brand: do not edit them here. */
+@import './tokens.css';
+@import './familia.css';
+
+/* The latin subset covers English and Portuguese. */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../../../public/assets/fonts/ibm-plex-sans-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-weight: 500;
+  font-display: swap;
+  src: url('../../../public/assets/fonts/ibm-plex-mono-500-latin.woff2') format('woff2');
+}
+
+/* Game tokens. Colors, type, spacing and radius come from --ct-*. */
+:root {
+  --sb-margin: var(--ct-e6);
+  --sb-gap: var(--ct-e12);
+  --sb-panel: 21.25rem;
+  --sb-control: 44px;
+  --sb-motion: 150ms;
+  --sb-score: 2.75rem;
+  --sb-scrim: rgb(24 24 23 / 0.72);
+  --sb-on-scrim: #efeeeb;
+
+  /* The board has 22 tiles per side: a multiple of 22 px keeps every tile the same size. */
+  --sb-board-space: min(
+    100dvh - 2 * var(--sb-margin),
+    100vw - var(--sb-panel) - var(--sb-gap) - 2 * var(--sb-margin)
+  );
+  --sb-board: max(352px, round(down, var(--sb-board-space), 22px));
+
+  /* Replaced by the palette of the chosen scenario (see scenes/board.ts). */
+  --sb-p1: var(--ct-destaque);
+  --sb-p1-outline: var(--ct-texto);
+  --sb-p2: var(--ct-texto-suave);
+  --sb-p2-outline: var(--ct-texto);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--ct-fundo);
+  color: var(--ct-texto);
+  font: 400 var(--ct-texto-m) / 1.5 var(--ct-fonte);
+}
+h1,
+h2,
+p,
+dl,
+dd {
+  margin: 0;
+}
+h1,
+h2 {
+  line-height: 1.15;
+  text-wrap: balance;
+}
+::selection {
+  background: var(--ct-destaque);
+  color: var(--ct-sobre-destaque);
+}
+:focus-visible {
+  outline: 3px solid var(--ct-link);
+  outline-offset: 3px;
+}
+
+/* Layout: the board never moves, only the panel changes between screens. */
+.layout {
+  min-height: 100dvh;
+  padding: var(--sb-margin);
+  display: grid;
+  grid-template-columns: var(--sb-board) var(--sb-panel);
+  gap: var(--sb-gap);
+  justify-content: center;
+  align-content: center;
+}
+.board {
+  position: relative;
+  width: var(--sb-board);
+  aspect-ratio: 1;
+}
+#game {
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+.board-message {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--sb-scrim);
+  color: var(--sb-on-scrim);
+  font-size: var(--ct-titulo-m);
+  font-weight: 700;
+}
+.board-message:empty {
+  display: none;
+}
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ct-e8);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--ct-e3);
+}
+.brand h1 {
+  font-size: var(--ct-titulo-m);
+  letter-spacing: -0.02em;
+}
+.brand-symbol {
+  width: 40px;
+  height: 40px;
+  background: var(--ct-link);
+  mask: url('../../../public/assets/brand/symbol.svg') center / contain no-repeat;
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ct-e6);
+}
+.signature {
+  margin-top: auto;
+  font-size: var(--ct-texto-p);
+  color: var(--ct-texto-suave);
+}
+.signature a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+.signature a:hover {
+  color: var(--ct-link);
+}
+
+/* Radio groups */
+.choice-head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ct-e4);
+  margin-bottom: var(--ct-e2);
+}
+.choice-label {
+  font-weight: 600;
+}
+.choice-value {
+  color: var(--ct-texto-suave);
+}
+.choice-options {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+.option {
+  position: relative;
+  display: grid;
+  cursor: pointer;
+}
+.option input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.option-label {
+  display: grid;
+  place-items: center;
+  min-height: var(--sb-control);
+  border: 1px solid var(--ct-borda-campo);
+  margin-left: -1px;
+  transition: background-color var(--sb-motion), color var(--sb-motion);
+}
+.option:first-child .option-label {
+  margin-left: 0;
+  border-radius: var(--ct-raio-m) 0 0 var(--ct-raio-m);
+}
+.option:last-child .option-label {
+  border-radius: 0 var(--ct-raio-m) var(--ct-raio-m) 0;
+}
+.option:hover .option-label {
+  background: var(--ct-superficie);
+}
+.option input:checked + .option-label {
+  z-index: 1;
+  background: var(--ct-destaque-suave);
+  border-color: var(--ct-link);
+  color: var(--ct-link);
+  font-weight: 600;
+}
+.option input:focus-visible + * {
+  z-index: 2;
+  outline: 3px solid var(--ct-link);
+  outline-offset: 2px;
+}
+.choice-pictures {
+  gap: var(--ct-e3);
+}
+.option-picture {
+  display: block;
+  image-rendering: pixelated;
+  width: 100%;
+  border-radius: var(--ct-raio-p);
+  box-shadow: 0 0 0 1px var(--ct-linha);
+}
+.option:hover .option-picture {
+  box-shadow: 0 0 0 2px var(--ct-borda-campo);
+}
+.option input:checked + .option-picture {
+  box-shadow: 0 0 0 2px var(--ct-fundo), 0 0 0 4px var(--ct-link);
+}
+.option input:checked:focus-visible + .option-picture {
+  outline-offset: 5px;
+}
+
+/* Buttons and keys */
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ct-e3);
+  width: 100%;
+  min-height: var(--sb-control);
+  padding: 0 var(--ct-e4);
+  border: 2px solid transparent;
+  border-radius: var(--ct-raio-m);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--sb-motion), filter var(--sb-motion);
+}
+.button-primary {
+  background: var(--ct-acao);
+  color: var(--ct-sobre-acao);
+}
+.button-primary:hover {
+  filter: brightness(1.12);
+}
+.button-quiet {
+  background: transparent;
+  color: var(--ct-texto);
+  border-color: var(--ct-borda-campo);
+}
+.button-quiet:hover {
+  background: var(--ct-superficie);
+}
+.button:active {
+  transform: translateY(1px);
+}
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: var(--sb-control);
+  height: var(--sb-control);
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ct-raio-m);
+  background: transparent;
+  color: var(--ct-texto);
+  cursor: pointer;
+  transition: background-color var(--sb-motion);
+}
+.icon-button:hover {
+  background: var(--ct-destaque-suave);
+  color: var(--ct-link);
+}
+.icon-button svg {
+  grid-area: 1 / 1;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* The icon shows the theme the button switches to. */
+.icon-moon {
+  stroke: light-dark(currentColor, transparent);
+}
+.icon-sun {
+  stroke: light-dark(transparent, currentColor);
+}
+kbd {
+  font: 500 0.8125rem/1 var(--ct-fonte-mono);
+  padding: 5px 7px;
+  border: 1px solid currentColor;
+  border-radius: var(--ct-raio-p);
+}
+.actions {
+  display: grid;
+  gap: var(--ct-e3);
+}
+
+/* Players: score, name and the keys each one uses */
+.players {
+  display: grid;
+  gap: var(--ct-e3);
+}
+.player {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  column-gap: var(--ct-e3);
+  padding: var(--ct-e4);
+  background: var(--ct-superficie);
+  border: 1px solid var(--ct-linha);
+  border-radius: var(--ct-raio-g);
+}
+.player-color {
+  width: 24px;
+  height: 24px;
+  background: var(--player);
+  border: 4px solid var(--player-outline);
+  /* Some snakes are as dark as the card in the dark theme. */
+  outline: 1px solid var(--ct-borda-campo);
+}
+.player-p1 {
+  --player: var(--sb-p1);
+  --player-outline: var(--sb-p1-outline);
+}
+.player-p2 {
+  --player: var(--sb-p2);
+  --player-outline: var(--sb-p2-outline);
+}
+.player-name {
+  display: grid;
+  justify-items: start;
+  gap: var(--ct-e1);
+  font-weight: 600;
+}
+.keys {
+  display: flex;
+  align-items: center;
+  gap: var(--ct-e2);
+  font-size: var(--ct-texto-p);
+  font-weight: 400;
+  color: var(--ct-texto-suave);
+}
+.player-score {
+  font-size: var(--sb-score);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.match {
+  color: var(--ct-texto-suave);
+}
+
+/* Result */
+.result-head {
+  display: flex;
+  align-items: center;
+  gap: var(--ct-e4);
+}
+.result-head h2 {
+  font-size: var(--ct-titulo-p);
+}
+.result-head img {
+  width: 64px;
+  height: 64px;
+  image-rendering: pixelated;
+}
+
+/* Low windows: keep the whole menu in view. */
+@media (max-height: 680px) {
+  .side {
+    gap: var(--ct-e6);
+  }
+  .panel {
+    gap: var(--ct-e4);
+  }
+}
+@media (max-width: 800px) {
+  :root {
+    --sb-margin: var(--ct-e4);
+    --sb-gap: var(--ct-e6);
+    --sb-board-space: min(100dvh - 2 * var(--sb-margin), 100vw - 2 * var(--sb-margin));
+    --sb-board: round(down, var(--sb-board-space), 22px);
+  }
+  /* The settings must be in reach without scrolling past a full size board. */
+  [data-screen='menu'] {
+    --sb-board: round(down, min(45dvh, 100vw - 2 * var(--sb-margin)), 22px);
+  }
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+  .board {
+    justify-self: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

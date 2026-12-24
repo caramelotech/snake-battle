@@ -1,0 +1,92 @@
+/* Caramelo Tech: tokens do design system, v0.2
+   Copie este arquivo para o projeto, sem editar.
+   Projetos da família importam familia.css logo depois. */
+
+:root {
+  color-scheme: light dark;
+
+  /* Cores da marca: não mudam com o tema */
+  --ct-caramelo: #F2A71B;
+  --ct-mar: #0F5C6E;
+  --ct-mar-claro: #6FC3D4;
+  --ct-cafe: #2B1A10;
+  --ct-grafite: #171411;
+  --ct-grafite-claro: #221F1B;
+  --ct-tostado: #8F4E00;
+  --ct-nata: #FBF6EC;
+
+  /* Papéis: use estes nos componentes */
+  --ct-fundo: #FBF6EC;
+  --ct-superficie: #F3E9D8;
+  --ct-texto: #2B1A10;
+  --ct-texto-suave: #6B5444;
+  --ct-link: #8F4E00;
+  --ct-linha: #DECFB8;
+  --ct-borda-campo: #8A7562;
+  --ct-acao: #F2A71B;
+  --ct-sobre-acao: #2B1A10;
+  --ct-destaque: #0F5C6E;
+  --ct-sobre-destaque: #FBF6EC;
+  --ct-erro: #B3261E;
+  --ct-sucesso: #2E6B34;
+
+  /* Tipografia */
+  --ct-fonte: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ct-fonte-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --ct-texto-p: 0.875rem;
+  --ct-texto-m: 1rem;
+  --ct-texto-g: 1.25rem;
+  --ct-titulo-p: 1.5rem;
+  --ct-titulo-m: 2rem;
+  --ct-titulo-g: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
+
+  /* Espaço: base 4 */
+  --ct-e1: 0.25rem;
+  --ct-e2: 0.5rem;
+  --ct-e3: 0.75rem;
+  --ct-e4: 1rem;
+  --ct-e6: 1.5rem;
+  --ct-e8: 2rem;
+  --ct-e12: 3rem;
+  --ct-e16: 4rem;
+  --ct-e24: 6rem;
+
+  /* Cantos */
+  --ct-raio-p: 4px;
+  --ct-raio-m: 8px;
+  --ct-raio-g: 12px;
+}
+
+/* O bloco escuro aparece duas vezes: preferência do sistema e escolha da pessoa. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    --ct-fundo: #171411;
+    --ct-superficie: #221F1B;
+    --ct-texto: #F1EDE4;
+    --ct-texto-suave: #B8AD9F;
+    --ct-link: #F2A71B;
+    --ct-linha: #38322D;
+    --ct-borda-campo: #8C867E;
+    --ct-destaque: #6FC3D4;
+    --ct-sobre-destaque: #171411;
+    --ct-erro: #FFB4A8;
+    --ct-sucesso: #8FD19A;
+  }
+}
+
+:root[data-tema="claro"] { color-scheme: light; }
+
+:root[data-tema="escuro"] {
+  color-scheme: dark;
+  --ct-fundo: #171411;
+  --ct-superficie: #221F1B;
+  --ct-texto: #F1EDE4;
+  --ct-texto-suave: #B8AD9F;
+  --ct-link: #F2A71B;
+  --ct-linha: #38322D;
+  --ct-borda-campo: #8C867E;
+  --ct-destaque: #6FC3D4;
+  --ct-sobre-destaque: #171411;
+  --ct-erro: #FFB4A8;
+  --ct-sucesso: #8FD19A;
+}

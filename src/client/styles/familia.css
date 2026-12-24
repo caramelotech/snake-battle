@@ -1,0 +1,58 @@
+/* Caramelo Tech: cores da família de projetos, v0.5
+   Copie para o projeto, importe depois de tokens.css e marque o projeto:
+   <html data-projeto="flaguinho">
+   A Caramelo Tech, o site e os labs não usam este arquivo. */
+
+/* O atributo repetido iguala a prioridade dos blocos de tema escuro do tokens.css. */
+[data-projeto][data-projeto] {
+  --ct-fundo: light-dark(#F5F4F0, #181817);
+  --ct-superficie: light-dark(#FEFDFB, #232322);
+  --ct-texto: light-dark(#1E1D1B, #EFEEEB);
+  --ct-texto-suave: light-dark(#5F5C57, #B0ADA7);
+  --ct-linha: light-dark(#E2E0DA, #393836);
+  --ct-borda-campo: light-dark(#85817A, #8B8882);
+
+  /* Destaque pinta áreas. Link serve para texto, ícone e contorno de foco. */
+  --ct-link: var(--ct-destaque);
+  --ct-sobre-destaque: light-dark(#FEFDFB, #1E1D1B);
+  --ct-acao: var(--ct-destaque);
+  --ct-sobre-acao: var(--ct-sobre-destaque);
+}
+
+/* Caramelo: claro demais para texto no tema claro, por isso o link usa tostado */
+[data-projeto][data-projeto="bitlang"] {
+  --ct-destaque: #F2A71B;
+  --ct-destaque-suave: light-dark(#FDF3E0, #443821);
+  --ct-sobre-destaque: #1E1D1B;
+  --ct-link: light-dark(#8F4E00, #F2A71B);
+}
+
+/* Mar */
+[data-projeto][data-projeto="flaguinho"] {
+  --ct-destaque: light-dark(#0F5C6E, #6FC3D4);
+  --ct-destaque-suave: light-dark(#E1EAEA, #2F3D3E);
+}
+
+/* Goiaba */
+[data-projeto][data-projeto="migles"] {
+  --ct-destaque: light-dark(#A8324A, #F5A3B2);
+  --ct-destaque-suave: light-dark(#F4E5E6, #453739);
+}
+
+/* Telha */
+[data-projeto][data-projeto="chapadinhos"] {
+  --ct-destaque: light-dark(#A84300, #FFB085);
+  --ct-destaque-suave: light-dark(#F4E7DD, #463A32);
+}
+
+/* Anil */
+[data-projeto][data-projeto="desktchi"] {
+  --ct-destaque: light-dark(#2F4699, #A9B8F2);
+  --ct-destaque-suave: light-dark(#E5E7EF, #383B43);
+}
+
+/* Ameixa */
+[data-projeto][data-projeto="snake-battle"] {
+  --ct-destaque: light-dark(#6B3A78, #D9AEE5);
+  --ct-destaque-suave: light-dark(#ECE6EB, #403941);
+}
