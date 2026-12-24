@@ -1,38 +1,43 @@
-import Phaser from 'phaser';
-import { UI_COLORS } from '@shared/constants';
-import { TranslationKey, t } from '@client/i18n';
-
-interface ScoreEntry {
-  id: string;
-  labelKey: TranslationKey;
-}
+import { t } from '@client/i18n';
+import { byId, el, showPanel } from './dom';
+import { PlayerCard, PlayerId } from './PlayerCard';
 
 export class ScoreBoard {
-  private scoreText: Phaser.GameObjects.Text;
   private readonly scores: Record<string, number> = {};
-  private readonly entries: ScoreEntry[];
+  private readonly cards = new Map<string, PlayerCard>();
+  private readonly pauseLabel = el('span', {}, t('pause'));
 
-  constructor(scene: Phaser.Scene, x: number, y: number, entries: ScoreEntry[]) {
-    this.entries = entries;
-    this.entries.forEach((entry) => {
-      this.scores[entry.id] = 0;
+  constructor(players: PlayerId[], matchSummary: string, onPause: () => void) {
+    players.forEach((id) => {
+      const arrows = t('arrowKeys');
+      const soloKeys = ['WASD', arrows];
+      const keys = players.length === 1 ? soloKeys : [id === 'P1' ? 'WASD' : arrows];
+      this.scores[id] = 0;
+      this.cards.set(id, new PlayerCard(id, 0, keys));
     });
 
-    this.scoreText = scene.add
-      .text(x, y, this.formatScore(), {
-        fontSize: '18px',
-        color: UI_COLORS.TEXT,
-        fontFamily: 'monospace',
-        backgroundColor: UI_COLORS.SCOREBOARD_BG,
-        padding: { x: 8, y: 4 },
-      })
-      .setDepth(10);
+    showPanel(
+      'game',
+      el('p', { className: 'match' }, matchSummary),
+      el('div', { className: 'players' }, ...[...this.cards.values()].map((card) => card.node)),
+      el(
+        'button',
+        { type: 'button', className: 'button button-quiet', onclick: onPause },
+        this.pauseLabel,
+        el('kbd', {}, 'P')
+      )
+    );
   }
 
   add(playerId: string, points: number): void {
     if (points <= 0) return;
     this.scores[playerId] += points;
-    this.scoreText.setText(this.formatScore());
+    this.cards.get(playerId)?.setScore(this.scores[playerId]);
+  }
+
+  setPaused(isPaused: boolean): void {
+    this.pauseLabel.textContent = t(isPaused ? 'resume' : 'pause');
+    byId('board-message').textContent = isPaused ? t('paused') : '';
   }
 
   getScore(playerId: string): number {
@@ -41,15 +46,5 @@ export class ScoreBoard {
 
   getScores(): Record<string, number> {
     return { ...this.scores };
-  }
-
-  destroy(): void {
-    this.scoreText.destroy();
-  }
-
-  private formatScore(): string {
-    return this.entries
-      .map((entry) => `${t(entry.labelKey)} ${t('score')}: ${this.scores[entry.id]}`)
-      .join('\n');
   }
 }

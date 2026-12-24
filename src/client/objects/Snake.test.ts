@@ -6,16 +6,17 @@ vi.mock('phaser', () => ({ default: {} }));
 
 import { Snake } from './Snake';
 
+const PALETTE = { head: 0, body: 0, bodyAlt: 0, outline: 0, eye: 0 };
+
 function makeScene(): Phaser.Scene {
-  return {
-    add: {
-      rectangle: () => ({
-        setAlpha: vi.fn().mockReturnThis(),
-        setPosition: vi.fn(),
-        destroy: vi.fn(),
-      }),
-    },
-  } as unknown as Phaser.Scene;
+  const graphics = {
+    clear: vi.fn().mockReturnThis(),
+    fillStyle: vi.fn().mockReturnThis(),
+    fillRect: vi.fn().mockReturnThis(),
+    setAlpha: vi.fn().mockReturnThis(),
+    destroy: vi.fn(),
+  };
+  return { add: { graphics: () => graphics } } as unknown as Phaser.Scene;
 }
 
 function setHead(snake: Snake, x: number, y: number): void {
@@ -30,7 +31,7 @@ describe('Snake.checkWallCollision', () => {
   let snake: Snake;
 
   beforeEach(() => {
-    snake = new Snake(makeScene(), 5, 5, 1, 0);
+    snake = new Snake(makeScene(), 5, 5, 1, PALETTE);
   });
 
   it('returns false when head is inside the grid', () => {
@@ -72,7 +73,7 @@ describe('Snake.checkSelfCollision', () => {
   let snake: Snake;
 
   beforeEach(() => {
-    snake = new Snake(makeScene(), 5, 5, 3, 0);
+    snake = new Snake(makeScene(), 5, 5, 3, PALETTE);
   });
 
   it('returns false for a freshly spawned snake', () => {
@@ -109,7 +110,7 @@ describe('Snake.checkSelfCollision', () => {
 
 describe('Snake direction queue', () => {
   it('spawns body segments behind a left-facing snake', () => {
-    const snake = new Snake(makeScene(), 15, 10, 3, 0, Direction.LEFT);
+    const snake = new Snake(makeScene(), 15, 10, 3, PALETTE, Direction.LEFT);
     expect(snake.getSegments()).toEqual([
       { x: 15, y: 10 },
       { x: 16, y: 10 },
@@ -118,7 +119,7 @@ describe('Snake direction queue', () => {
   });
 
   it('queues a valid direction and applies it on next move', () => {
-    const snake = new Snake(makeScene(), 5, 5, 1, 0);
+    const snake = new Snake(makeScene(), 5, 5, 1, PALETTE);
     // default direction is RIGHT; UP is perpendicular, so it should be accepted
     snake.setDirection(Direction.UP);
     snake.move();
@@ -127,7 +128,7 @@ describe('Snake direction queue', () => {
   });
 
   it('ignores the opposite direction (prevents 180-degree reversal)', () => {
-    const snake = new Snake(makeScene(), 5, 5, 1, 0);
+    const snake = new Snake(makeScene(), 5, 5, 1, PALETTE);
     // default direction is RIGHT; LEFT is opposite and must be rejected
     snake.setDirection(Direction.LEFT);
     snake.move();
@@ -137,7 +138,7 @@ describe('Snake direction queue', () => {
   });
 
   it('rejects a direction opposite to the last queued entry', () => {
-    const snake = new Snake(makeScene(), 5, 5, 1, 0);
+    const snake = new Snake(makeScene(), 5, 5, 1, PALETTE);
     // Queue UP, then try to queue DOWN (opposite of UP) — DOWN must be rejected
     snake.setDirection(Direction.UP);
     snake.setDirection(Direction.DOWN);
@@ -147,7 +148,7 @@ describe('Snake direction queue', () => {
   });
 
   it('accepts two perpendicular directions pre-queued before any tick', () => {
-    const snake = new Snake(makeScene(), 5, 5, 1, 0);
+    const snake = new Snake(makeScene(), 5, 5, 1, PALETTE);
     // current direction: RIGHT — queue UP then LEFT (90° each)
     snake.setDirection(Direction.UP);
     snake.setDirection(Direction.LEFT);
@@ -157,7 +158,7 @@ describe('Snake direction queue', () => {
   });
 
   it('ignores a third direction when queue is full (2-slot limit)', () => {
-    const snake = new Snake(makeScene(), 5, 5, 1, 0);
+    const snake = new Snake(makeScene(), 5, 5, 1, PALETTE);
     // Fill both slots
     snake.setDirection(Direction.UP);
     snake.setDirection(Direction.LEFT);
@@ -171,7 +172,7 @@ describe('Snake direction queue', () => {
 
 describe('Snake.checkBodyCollision', () => {
   it('returns false when the head does not overlap any segment of the other snake', () => {
-    const snake = new Snake(makeScene(), 5, 5, 1, 0);
+    const snake = new Snake(makeScene(), 5, 5, 1, PALETTE);
     const otherSegments = [
       { x: 1, y: 1 },
       { x: 2, y: 1 },
@@ -180,7 +181,7 @@ describe('Snake.checkBodyCollision', () => {
   });
 
   it('returns true when the head overlaps the body of another snake', () => {
-    const snake = new Snake(makeScene(), 5, 5, 1, 0);
+    const snake = new Snake(makeScene(), 5, 5, 1, PALETTE);
     // Other snake occupies (5, 5), same as this snake's head
     const otherSegments = [
       { x: 9, y: 9 },
@@ -190,13 +191,13 @@ describe('Snake.checkBodyCollision', () => {
   });
 
   it('returns true when the head overlaps the head of another snake (head-on collision)', () => {
-    const snake1 = new Snake(makeScene(), 5, 5, 1, 0);
-    const snake2 = new Snake(makeScene(), 5, 5, 1, 0);
+    const snake1 = new Snake(makeScene(), 5, 5, 1, PALETTE);
+    const snake2 = new Snake(makeScene(), 5, 5, 1, PALETTE);
     expect(snake1.checkBodyCollision(snake2.getSegments())).toBe(true);
   });
 
   it('returns false when the other snake has no segments', () => {
-    const snake = new Snake(makeScene(), 5, 5, 1, 0);
+    const snake = new Snake(makeScene(), 5, 5, 1, PALETTE);
     expect(snake.checkBodyCollision([])).toBe(false);
   });
 });

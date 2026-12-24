@@ -1,44 +1,46 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en" data-projeto="snake-battle">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Snake Battle - Multiplayer Snake Game</title>
-    <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-
-      body {
-        margin: 0;
-        padding: 0;
-        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-        overflow: hidden;
-      }
-
-      #game {
-        width: 100vw;
-        height: 100vh;
-      }
-
-      canvas {
-        border: 3px solid #00ff00;
-        box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
-        display: block;
-      }
-
-      @media (max-width: 768px) {
-        canvas {
-          max-width: 100%;
-          height: auto;
-        }
-      }
-    </style>
+    <title>Snake Battle</title>
+    <link rel="icon" href="/public/assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/client/styles/interface.css" />
+    <script>
+      // Before the first paint, so the saved theme does not flash.
+      try {
+        const tema = localStorage.getItem('ct-tema');
+        if (tema) document.documentElement.dataset.tema = tema;
+      } catch {}
+    </script>
   </head>
-  <body>
-    <div id="game"></div>
+  <body data-screen="menu">
+    <main class="layout">
+      <div class="board">
+        <div id="game" role="img" tabindex="-1"></div>
+        <p id="board-message" class="board-message" role="status"></p>
+      </div>
+      <div class="side">
+        <header class="brand">
+          <span class="brand-symbol" aria-hidden="true"></span>
+          <h1>Snake Battle</h1>
+          <button id="theme" class="icon-button" type="button">
+            <!-- Lucide icons: sun and moon -->
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
+        </header>
+        <section id="panel" class="panel"></section>
+        <footer id="signature" class="signature"></footer>
+      </div>
+    </main>
     <script type="module" src="/src/client/index.ts"></script>
   </body>
 </html>

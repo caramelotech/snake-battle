@@ -1,11 +1,22 @@
 import Phaser from 'phaser';
 import { Direction } from '@shared/types';
 import { TILE_SIZE, GRID_WIDTH, GRID_HEIGHT, OPPOSITE_DIRECTION } from '@shared/constants';
+import { SnakePalette } from '@client/scenarios/types';
 
 interface SegmentPosition {
   x: number;
   y: number;
 }
+
+// Scenarios are painted with 16 px tiles, so one art pixel is 2 px on the board.
+const ART_PIXEL = TILE_SIZE / 16;
+
+const STEP: Record<Direction, SegmentPosition> = {
+  [Direction.UP]: { x: 0, y: -1 },
+  [Direction.DOWN]: { x: 0, y: 1 },
+  [Direction.LEFT]: { x: -1, y: 0 },
+  [Direction.RIGHT]: { x: 1, y: 0 },
+};
 
 export class Snake {
   private segments: SegmentPosition[];
@@ -13,9 +24,8 @@ export class Snake {
   // Two-slot FIFO buffer: lets players pre-queue one turn ahead without
   // allowing unbounded growth from rapid key presses.
   private directionQueue: Direction[] = [];
-  private readonly scene: Phaser.Scene;
-  private readonly color: number;
-  private segmentRects: Phaser.GameObjects.Rectangle[] = [];
+  private readonly palette: SnakePalette;
+  private readonly graphics: Phaser.GameObjects.Graphics;
   private growPending = 0;
   isAlive = true;
 
@@ -24,18 +34,17 @@ export class Snake {
     startX: number,
     startY: number,
     length: number,
-    color: number,
+    palette: SnakePalette,
     initialDirection: Direction = Direction.RIGHT
   ) {
-    this.scene = scene;
-    this.color = color;
+    this.palette = palette;
+    this.graphics = scene.add.graphics();
     this.direction = initialDirection;
     this.segments = [];
     for (let i = 0; i < length; i++) {
-      const segment = this.getInitialSegment(startX, startY, i);
-      this.segments.push(segment);
-      this.segmentRects.push(this.makeRect(segment.x, segment.y, i === 0));
+      this.segments.push(this.getInitialSegment(startX, startY, i));
     }
+    this.draw();
   }
 
   setDirection(direction: Direction): void {
@@ -59,41 +68,20 @@ export class Snake {
     }
 
     const head = this.segments[0];
-    let newHead: SegmentPosition;
-
-    switch (this.direction) {
-      case Direction.UP:
-        newHead = { x: head.x, y: head.y - 1 };
-        break;
-      case Direction.DOWN:
-        newHead = { x: head.x, y: head.y + 1 };
-        break;
-      case Direction.LEFT:
-        newHead = { x: head.x - 1, y: head.y };
-        break;
-      case Direction.RIGHT:
-        newHead = { x: head.x + 1, y: head.y };
-        break;
-      default:
-        throw new Error(`Unexpected direction: ${this.direction as string}`);
-    }
-
-    this.segments.unshift(newHead);
-    this.segmentRects[0].setAlpha(0.75);
-
+    const step = STEP[this.direction];
+    this.segments.unshift({ x: head.x + step.x, y: head.y + step.y });
     if (this.growPending > 0) {
       this.growPending--;
-      this.segmentRects.unshift(this.makeRect(newHead.x, newHead.y, true));
     } else {
-      const tailRect = this.segmentRects.pop()!;
       this.segments.pop();
-      tailRect.setPosition(
-        newHead.x * TILE_SIZE + TILE_SIZE / 2,
-        newHead.y * TILE_SIZE + TILE_SIZE / 2
-      );
-      tailRect.setAlpha(1);
-      this.segmentRects.unshift(tailRect);
     }
+    this.draw();
+  }
+
+  /** Fades the snake so players can see who crashed. */
+  die(): void {
+    this.isAlive = false;
+    this.graphics.setAlpha(0.45);
   }
 
   grow(amount = 1): void {
@@ -124,34 +112,70 @@ export class Snake {
   }
 
   destroy(): void {
-    this.segmentRects.forEach((r) => r.destroy());
-    this.segmentRects = [];
+    this.graphics.destroy();
   }
 
-  private makeRect(x: number, y: number, isHead: boolean): Phaser.GameObjects.Rectangle {
-    return this.scene.add
-      .rectangle(
-        x * TILE_SIZE + TILE_SIZE / 2,
-        y * TILE_SIZE + TILE_SIZE / 2,
-        TILE_SIZE - 2,
-        TILE_SIZE - 2,
-        this.color
-      )
-      .setAlpha(isHead ? 1 : 0.75);
+  private draw(): void {
+    const { head, body, bodyAlt, outline } = this.palette;
+    this.graphics.clear();
+    // The outline goes first so that joined segments have no line between them.
+    this.segments.forEach((_, i) => this.drawSegment(i, 1, outline));
+    this.segments.forEach((segment, i) => {
+      this.drawSegment(i, 2, i === 0 ? head : body);
+      if (i % 2 === 1) this.fill(segment, 5, 5, 6, 6, bodyAlt);
+    });
+    this.drawEyes();
+  }
+
+  /** Fills a segment up to the tile edge where it joins a neighbour, inset elsewhere. */
+  private drawSegment(index: number, inset: number, color: number): void {
+    const segment = this.segments[index];
+    const joins = (dx: number, dy: number): boolean =>
+      [this.segments[index - 1], this.segments[index + 1]].some(
+        (other) => other && other.x === segment.x + dx && other.y === segment.y + dy
+      );
+    // Two crossed bars: a corner is cut only when both of its sides are free.
+    const bar = (cutX: number, cutY: number): void => {
+      const left = joins(-1, 0) ? 0 : inset + cutX;
+      const top = joins(0, -1) ? 0 : inset + cutY;
+      const right = joins(1, 0) ? 16 : 16 - inset - cutX;
+      const bottom = joins(0, 1) ? 16 : 16 - inset - cutY;
+      this.fill(segment, left, top, right - left, bottom - top, color);
+    };
+    bar(0, 1);
+    bar(1, 0);
+  }
+
+  private drawEyes(): void {
+    const { x, y } = STEP[this.direction];
+    [-1, 1].forEach((side) => {
+      const eyeX = 6 + x * 2 + y * side * 3;
+      const eyeY = 6 + y * 2 + x * side * 3;
+      this.fill(this.segments[0], eyeX, eyeY, 4, 4, this.palette.eye);
+      this.fill(this.segments[0], eyeX + 1 + x, eyeY + 1 + y, 2, 2, this.palette.outline);
+    });
+  }
+
+  private fill(
+    segment: SegmentPosition,
+    x: number,
+    y: number,
+    width: number,
+    height: number,
+    color: number
+  ): void {
+    this.graphics
+      .fillStyle(color)
+      .fillRect(
+        segment.x * TILE_SIZE + x * ART_PIXEL,
+        segment.y * TILE_SIZE + y * ART_PIXEL,
+        width * ART_PIXEL,
+        height * ART_PIXEL
+      );
   }
 
   private getInitialSegment(startX: number, startY: number, index: number): SegmentPosition {
-    switch (this.direction) {
-      case Direction.UP:
-        return { x: startX, y: startY + index };
-      case Direction.DOWN:
-        return { x: startX, y: startY - index };
-      case Direction.LEFT:
-        return { x: startX + index, y: startY };
-      case Direction.RIGHT:
-        return { x: startX - index, y: startY };
-      default:
-        throw new Error(`Unexpected direction: ${this.direction as string}`);
-    }
+    const step = STEP[this.direction];
+    return { x: startX - step.x * index, y: startY - step.y * index };
   }
 }

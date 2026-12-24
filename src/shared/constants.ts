@@ -5,8 +5,10 @@ export const GRID_WIDTH = 20;
 export const GRID_HEIGHT = 20;
 export const TILE_SIZE = 32;
 
-export const CANVAS_WIDTH = GRID_WIDTH * TILE_SIZE; // 640px
-export const CANVAS_HEIGHT = GRID_HEIGHT * TILE_SIZE; // 640px
+// The scenario draws a wall ring around the grid. Grid cell (0, 0) stays at world (0, 0).
+export const WALL_SIZE = TILE_SIZE;
+export const CANVAS_WIDTH = GRID_WIDTH * TILE_SIZE + WALL_SIZE * 2; // 704px
+export const CANVAS_HEIGHT = GRID_HEIGHT * TILE_SIZE + WALL_SIZE * 2; // 704px
 
 // Game Configuration
 export const INITIAL_SNAKE_LENGTH = 3;
@@ -89,20 +91,6 @@ export const MOVING_OBSTACLE_COUNTS: { [key in DifficultyLevel]: number } = {
 };
 
 // Colors
-export const SNAKE_COLORS = {
-  P1: '#00FF00',
-  P2: '#FF00FF',
-};
-
-export const UI_COLORS = {
-  BACKGROUND: '#1a1a1a',
-  GRID_LINE: '#333333',
-  TEXT: '#FFFFFF',
-  ACCENT: '#00FF00',
-  WARNING: '#FF0000',
-  SCOREBOARD_BG: '#00000066',
-};
-
 export const FRUIT_COLORS: Record<FruitType, number> = {
   [FruitType.APPLE]: 0xff3333,
   [FruitType.GOLDEN]: 0xffd700,

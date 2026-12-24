@@ -4,7 +4,7 @@ import { Locale, TranslationKey, Translations } from './types';
 
 export type { Locale, TranslationKey };
 
-const LOCALES: Locale[] = ['en', 'pt-BR'];
+export const LOCALES: Locale[] = ['en', 'pt-BR'];
 
 const DIFFICULTY_KEY_MAP: Record<string, TranslationKey> = {
   EASY: 'easy',
@@ -29,9 +29,14 @@ export function getLocale(): Locale {
   return currentLocale;
 }
 
+export function setLocale(locale: Locale): void {
+  currentLocale = locale;
+  document.documentElement.lang = locale;
+}
+
 export function cycleLocale(): void {
   const idx = LOCALES.indexOf(currentLocale);
-  currentLocale = LOCALES[(idx + 1) % LOCALES.length];
+  setLocale(LOCALES[(idx + 1) % LOCALES.length]);
 }
 
 export function t(key: TranslationKey): string {
