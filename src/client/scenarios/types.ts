@@ -7,6 +7,8 @@ export interface SnakePalette {
   bodyAlt: number;
   outline: number;
   eye: number;
+  // Ring around the eye, for heads too light for it to show.
+  eyeSocket?: number;
 }
 
 export interface Scenario {

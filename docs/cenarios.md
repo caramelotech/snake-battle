@@ -111,10 +111,11 @@ Noite de corujão, com monitores de tubo, gabinetes bege e mesas de madeira em v
 2. Procure matiz e valor que ainda não estejam na lista. Veja os cinco lado a lado em 88 px.
 3. Comece pelos dois tons do chão, com pouca saturação. Depois ajuste as cobras até passar de 3:1 em todos os tons.
 4. Mantenha P1 azul e P2 creme ou café. A diferença mínima entre os dois é 1,8:1.
-5. Desenhe a parede com o lado de cima de frente e o Caramelo nele. Nada da parede pode entrar no chão.
-6. Não use no chão detalhe com contorno, cor saturada ou formato de fruta.
-7. Use só `fillRect` com números inteiros e `hash()` no lugar de `Math.random()`.
-8. Crie o arquivo, adicione o id em `types.ts` e a entrada em `index.ts`, e rode o teste.
+5. Use olho claro com pupila escura. Em cabeça clara, defina `eyeSocket` para o olho ter contorno.
+6. Desenhe a parede com o lado de cima de frente e o Caramelo nele. Nada da parede pode entrar no chão.
+7. Não use no chão detalhe com contorno, cor saturada ou formato de fruta.
+8. Use só `fillRect` com números inteiros e `hash()` no lugar de `Math.random()`.
+9. Crie o arquivo, adicione o id em `types.ts` e a entrada em `index.ts`, e rode o teste.
 
 ## Símbolo
 

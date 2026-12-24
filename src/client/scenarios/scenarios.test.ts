@@ -72,6 +72,18 @@ describe('scenarios', () => {
         expect(Math.min(...ratios)).toBeGreaterThanOrEqual(3);
       });
 
+      it.each([
+        ['P1', P1],
+        ['P2', P2],
+      ])(
+        '%s has a light eye that shows on the head',
+        (_player, { head, eye, eyeSocket, outline }) => {
+          expect(contrast(eye, eyeSocket ?? head)).toBeGreaterThanOrEqual(3);
+          // The pupil uses the outline color.
+          expect(contrast(eye, outline)).toBeGreaterThanOrEqual(3);
+        }
+      );
+
       it('tells P1 from P2 by luminance alone', () => {
         const ratios = [P1.head, P1.body, P1.bodyAlt].flatMap((a) =>
           [P2.head, P2.body, P2.bodyAlt].map((b) => contrast(a, b))

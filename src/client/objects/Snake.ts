@@ -148,11 +148,15 @@ export class Snake {
 
   private drawEyes(): void {
     const { x, y } = STEP[this.direction];
+    const { eye, eyeSocket, outline } = this.palette;
     [-1, 1].forEach((side) => {
       const eyeX = 6 + x * 2 + y * side * 3;
       const eyeY = 6 + y * 2 + x * side * 3;
-      this.fill(this.segments[0], eyeX, eyeY, 4, 4, this.palette.eye);
-      this.fill(this.segments[0], eyeX + 1 + x, eyeY + 1 + y, 2, 2, this.palette.outline);
+      if (eyeSocket !== undefined) {
+        this.fill(this.segments[0], eyeX - 1, eyeY - 1, 6, 6, eyeSocket);
+      }
+      this.fill(this.segments[0], eyeX, eyeY, 4, 4, eye);
+      this.fill(this.segments[0], eyeX + 1 + x, eyeY + 1 + y, 2, 2, outline);
     });
   }
 

@@ -121,7 +121,14 @@ export const casarao: Scenario = {
   name: { en: 'Old Manor', 'pt-BR': 'Casarão' },
   snakes: {
     P1: { head: 0x14213f, body: 0x18284a, bodyAlt: 0x14213f, outline: 0x0a1020, eye: 0xfbf6ec },
-    P2: { head: 0xfff4dc, body: 0xf7e6c4, bodyAlt: 0xfff4dc, outline: 0x4f2a20, eye: 0x241a26 },
+    P2: {
+      head: 0xfff4dc,
+      body: 0xf7e6c4,
+      bodyAlt: 0xfff4dc,
+      outline: 0x4f2a20,
+      eye: 0xfbf6ec,
+      eyeSocket: 0x4f2a20,
+    },
   },
   paint(ctx) {
     const put = brush(ctx);

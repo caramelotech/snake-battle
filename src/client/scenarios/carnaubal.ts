@@ -125,8 +125,22 @@ export const carnaubal: Scenario = {
   id: 'carnaubal',
   name: { en: 'Carnauba Grove', 'pt-BR': 'Carnaubal' },
   snakes: {
-    P1: { head: 0x68b4e6, body: 0x5ba7de, bodyAlt: 0x68b4e6, outline: 0x12304f, eye: 0x241a26 },
-    P2: { head: 0xfff4dc, body: 0xf7e6c4, bodyAlt: 0xfff4dc, outline: 0x4f2a20, eye: 0x241a26 },
+    P1: {
+      head: 0x68b4e6,
+      body: 0x5ba7de,
+      bodyAlt: 0x68b4e6,
+      outline: 0x12304f,
+      eye: 0xfbf6ec,
+      eyeSocket: 0x12304f,
+    },
+    P2: {
+      head: 0xfff4dc,
+      body: 0xf7e6c4,
+      bodyAlt: 0xfff4dc,
+      outline: 0x4f2a20,
+      eye: 0xfbf6ec,
+      eyeSocket: 0x4f2a20,
+    },
   },
   paint(ctx) {
     const put = brush(ctx);

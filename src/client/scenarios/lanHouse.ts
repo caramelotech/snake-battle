@@ -135,8 +135,22 @@ export const lanHouse: Scenario = {
   id: 'lan-house',
   name: { en: 'LAN House', 'pt-BR': 'Lan house' },
   snakes: {
-    P1: { head: 0x5aa9e6, body: 0x4794d4, bodyAlt: 0x5aa9e6, outline: 0x0d1430, eye: 0x241a26 },
-    P2: { head: 0xfff4dc, body: 0xf7e6c4, bodyAlt: 0xfff4dc, outline: 0x4f2a20, eye: 0x241a26 },
+    P1: {
+      head: 0x5aa9e6,
+      body: 0x4794d4,
+      bodyAlt: 0x5aa9e6,
+      outline: 0x0d1430,
+      eye: 0xfbf6ec,
+      eyeSocket: 0x0d1430,
+    },
+    P2: {
+      head: 0xfff4dc,
+      body: 0xf7e6c4,
+      bodyAlt: 0xfff4dc,
+      outline: 0x4f2a20,
+      eye: 0xfbf6ec,
+      eyeSocket: 0x4f2a20,
+    },
   },
   paint(ctx) {
     const put = brush(ctx);
