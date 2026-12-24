@@ -40,7 +40,10 @@ One `package.json`, split by folder: `src/client/` (Phaser), `src/server/` (Expr
 - **Imports across layers use the aliases** `@client/*`, `@server/*`, `@shared/*`, never `../../shared`. Vite resolves only `@`, `@client` and `@shared`; a new alias must go in `tsconfig.json`, `vite.config.ts` and `vitest.config.ts`.
 - **The game is tick-based.** A Phaser timer in `GameScene` calls `onTick()` every `GAME_SPEEDS[difficulty]` ms. `update()` is empty on purpose: do not put game rules there.
 - **Direction input is a queue of two turns** in `Snake.setDirection()`, which also blocks 180-degree reversals. `move()` checks again before applying the turn.
-- **Scenes** orchestrate, **objects** hold state, **network** communicates. One class per file.
+- **Scenes** orchestrate, **objects** hold state, **ui** renders the interface, **network** communicates. One class per file.
+- **The canvas draws only the board.** Menu, score, pause and result are HTML in `src/client/ui/`, rendered in the side panel of `index.html`.
+- **Interface colors, type and spacing come from tokens.** `src/client/styles/tokens.css` and `familia.css` are copies from `caramelotech/.github/brand`: do not edit them. Game tokens (`--sb-*`) are at the top of `interface.css`.
+- **Board colors come from the scenario**, never from the interface tokens. Each scenario in `src/client/scenarios/` paints the floor and the wall ring and defines both snake palettes. See `docs/cenarios.md`.
 - **Interface text** goes through `t()` from `@client/i18n`. A new key must be added to `types.ts` and to both locales, `en` and `pt-BR`.
 
 ## Conventions
